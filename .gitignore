@@ -1,0 +1,18 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Persoonlijke instellingen (voorbeeld staat in config.example.ini)
+config.ini
+
+# Databases en gegenereerde rapporten
+*.db
+rapporten/
+
+# Editors
+.idea/
+.vscode/
