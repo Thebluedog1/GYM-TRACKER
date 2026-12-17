@@ -18,6 +18,16 @@ def maak_tabellen(verbinding: sqlite3.Connection) -> None:
             naam        TEXT NOT NULL UNIQUE,
             spiergroep  TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS trainingen (
+            id           INTEGER PRIMARY KEY AUTOINCREMENT,
+            oefening_id  INTEGER NOT NULL,
+            datum        TEXT NOT NULL,
+            sets         INTEGER NOT NULL,
+            herhalingen  INTEGER NOT NULL,
+            gewicht_kg   REAL NOT NULL,
+            FOREIGN KEY (oefening_id) REFERENCES oefeningen (id)
+        );
         """
     )
     verbinding.commit()
