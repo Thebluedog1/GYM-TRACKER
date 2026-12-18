@@ -22,6 +22,11 @@ class Training:
         self.herhalingen = herhalingen
         self.gewicht_kg = gewicht_kg
 
+    @property
+    def volume(self):
+        """Totaal getild gewicht: sets x herhalingen x gewicht."""
+        return self.sets * self.herhalingen * self.gewicht_kg
+    
     def __str__(self):
         return (
             f"[{self.id}] {self.datum} - {self.oefening_naam}: "
