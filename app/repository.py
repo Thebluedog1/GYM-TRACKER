@@ -1,6 +1,12 @@
 import sqlite3
 
-from app.models import Oefening
+from app.models import Oefening, Training
+
+TRAINING_SELECT = """
+    SELECT t.id, t.oefening_id, o.naam, t.datum, t.sets, t.herhalingen, t.gewicht_kg
+    FROM trainingen t
+    JOIN oefeningen o ON o.id = t.oefening_id
+"""
 
 
 # Oefeningen
@@ -35,3 +41,12 @@ def oefening_bestaat(verbinding: sqlite3.Connection, oefening_id: int) -> bool:
         "SELECT 1 FROM oefeningen WHERE id = ?", (oefening_id,)
     ).fetchone()
     return rij is not None
+
+
+# Trainingen
+
+def alle_trainingen(verbinding: sqlite3.Connection) -> list[Training]:
+    rijen = verbinding.execute(
+        TRAINING_SELECT + " ORDER BY t.datum DESC, t.id DESC"
+    ).fetchall()
+    return [Training(*rij) for rij in rijen]
