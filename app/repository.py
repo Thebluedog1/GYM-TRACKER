@@ -50,3 +50,11 @@ def alle_trainingen(verbinding: sqlite3.Connection) -> list[Training]:
         TRAINING_SELECT + " ORDER BY t.datum DESC, t.id DESC"
     ).fetchall()
     return [Training(*rij) for rij in rijen]
+
+
+def trainingen_van_oefening(verbinding: sqlite3.Connection, oefening_id: int) -> list[Training]:
+    rijen = verbinding.execute(
+        TRAINING_SELECT + " WHERE t.oefening_id = ? ORDER BY t.datum DESC",
+        (oefening_id,),
+    ).fetchall()
+    return [Training(*rij) for rij in rijen]
