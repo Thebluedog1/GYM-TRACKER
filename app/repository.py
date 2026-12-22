@@ -96,3 +96,11 @@ def verwijder_training(verbinding: sqlite3.Connection, training_id: int) -> bool
     cursor = verbinding.execute("DELETE FROM trainingen WHERE id = ?", (training_id,))
     verbinding.commit()
     return cursor.rowcount > 0
+
+
+def persoonlijk_record(verbinding: sqlite3.Connection, oefening_id: int):
+    """Zwaarste gewicht ooit getild voor een oefening (of None)."""
+    rij = verbinding.execute(
+        "SELECT MAX(gewicht_kg) FROM trainingen WHERE oefening_id = ?", (oefening_id,)
+    ).fetchone()
+    return rij[0]
