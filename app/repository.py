@@ -90,3 +90,9 @@ def wijzig_training(
     )
     verbinding.commit()
     return cursor.rowcount > 0
+
+
+def verwijder_training(verbinding: sqlite3.Connection, training_id: int) -> bool:
+    cursor = verbinding.execute("DELETE FROM trainingen WHERE id = ?", (training_id,))
+    verbinding.commit()
+    return cursor.rowcount > 0
