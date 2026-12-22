@@ -74,3 +74,19 @@ def voeg_training_toe(
         (oefening_id, datum, sets, herhalingen, gewicht_kg),
     )
     verbinding.commit()
+
+
+def wijzig_training(
+    verbinding: sqlite3.Connection,
+    training_id: int,
+    sets: int,
+    herhalingen: int,
+    gewicht_kg: float,
+) -> bool:
+    """Past een bestaande training aan. Geeft False terug als het id niet bestaat."""
+    cursor = verbinding.execute(
+        "UPDATE trainingen SET sets = ?, herhalingen = ?, gewicht_kg = ? WHERE id = ?",
+        (sets, herhalingen, gewicht_kg, training_id),
+    )
+    verbinding.commit()
+    return cursor.rowcount > 0
