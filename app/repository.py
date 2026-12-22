@@ -58,3 +58,19 @@ def trainingen_van_oefening(verbinding: sqlite3.Connection, oefening_id: int) ->
         (oefening_id,),
     ).fetchall()
     return [Training(*rij) for rij in rijen]
+
+
+def voeg_training_toe(
+    verbinding: sqlite3.Connection,
+    oefening_id: int,
+    datum: str,
+    sets: int,
+    herhalingen: int,
+    gewicht_kg: float,
+) -> None:
+    verbinding.execute(
+        "INSERT INTO trainingen (oefening_id, datum, sets, herhalingen, gewicht_kg) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (oefening_id, datum, sets, herhalingen, gewicht_kg),
+    )
+    verbinding.commit()
