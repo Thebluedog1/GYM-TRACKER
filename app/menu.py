@@ -78,3 +78,29 @@ def toon_voortgang(verbinding):
         print(" ", training)
     record = repository.persoonlijk_record(verbinding, oefening_id)
     print(f"Persoonlijk record: {record:g} kg")
+
+
+def voeg_oefening_toe(verbinding):
+    naam = input("Naam van de oefening: ").strip()
+    spiergroep = input("Spiergroep: ").strip()
+    if not naam or not spiergroep:
+        print("Naam en spiergroep mogen niet leeg zijn.")
+        return
+    try:
+        oefening = repository.voeg_oefening_toe(verbinding, naam, spiergroep)
+    except sqlite3.IntegrityError:
+        print("Die oefening bestaat al.")
+        return
+    print(f"Toegevoegd: {oefening}")
+
+
+def voeg_training_toe(verbinding):
+    oefening_id = kies_oefening(verbinding)
+    if oefening_id is None:
+        return
+    datum = vraag_datum("Datum")
+    sets = vraag_getal("Aantal sets: ")
+    herhalingen = vraag_getal("Herhalingen per set: ")
+    gewicht = vraag_getal("Gewicht (kg): ", type_=float, minimum=0)
+    repository.voeg_training_toe(verbinding, oefening_id, datum, sets, herhalingen, gewicht)
+    print("Training opgeslagen.")
