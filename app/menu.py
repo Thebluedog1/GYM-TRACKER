@@ -130,3 +130,43 @@ def verwijder_training(verbinding):
 def exporteer_rapport(verbinding, output_map):
     bestand = rapport.exporteer_trainingen_csv(verbinding, output_map)
     print(f"Rapport opgeslagen in {bestand}")
+
+
+# Hoofdmenu
+
+MENU = """
+=== Gym-tracker ===
+1. Alle trainingen tonen
+2. Oefening zoeken
+3. Voortgang per oefening
+4. Oefening toevoegen
+5. Training toevoegen
+6. Training wijzigen
+7. Training verwijderen
+8. Rapport exporteren (csv)
+0. Afsluiten
+"""
+
+
+def start_menu(verbinding: sqlite3.Connection, rapport_map: str) -> None:
+    acties = {
+        "1": toon_trainingen,
+        "2": zoek_oefening,
+        "3": toon_voortgang,
+        "4": voeg_oefening_toe,
+        "5": voeg_training_toe,
+        "6": wijzig_training,
+        "7": verwijder_training,
+        "8": lambda v: exporteer_rapport(v, rapport_map),
+    }
+    while True:
+        print(MENU)
+        keuze = input("Maak een keuze: ").strip()
+        if keuze == "0":
+            print("Tot de volgende training!")
+            break
+        actie = acties.get(keuze)
+        if actie is None:
+            print("Onbekende keuze.")
+            continue
+        actie(verbinding)
