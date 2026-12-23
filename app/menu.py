@@ -44,3 +44,22 @@ def kies_oefening(verbinding: sqlite3.Connection):
         print("Die oefening bestaat niet.")
         return None
     return oefening_id
+
+
+# Menu-acties
+
+def toon_trainingen(verbinding):
+    trainingen = repository.alle_trainingen(verbinding)
+    if not trainingen:
+        print("Nog geen trainingen opgeslagen.")
+    for training in trainingen:
+        print(" ", training)
+
+
+def zoek_oefening(verbinding):
+    zoekterm = input("Zoek op naam of spiergroep: ").strip()
+    resultaten = repository.zoek_oefeningen(verbinding, zoekterm)
+    if not resultaten:
+        print("Geen oefeningen gevonden.")
+    for oefening in resultaten:
+        print(" ", oefening)
