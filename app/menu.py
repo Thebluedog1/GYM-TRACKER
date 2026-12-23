@@ -17,3 +17,30 @@ def vraag_getal(vraag: str, type_=int, minimum=1):
             print(f"De waarde moet minstens {minimum} zijn.")
             continue
         return waarde
+    
+
+def vraag_datum(vraag: str) -> str:
+    """Vraagt een datum (JJJJ-MM-DD). Enter = vandaag."""
+    while True:
+        invoer = input(f"{vraag} (JJJJ-MM-DD, Enter = vandaag): ").strip()
+        if not invoer:
+            return date.today().isoformat()
+        try:
+            return datetime.strptime(invoer, "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            print("Ongeldige datum.")
+
+
+def kies_oefening(verbinding: sqlite3.Connection):
+    """Toont alle oefeningen en laat de gebruiker er een kiezen. Geeft het id of None."""
+    oefeningen = repository.alle_oefeningen(verbinding)
+    if not oefeningen:
+        print("Er zijn nog geen oefeningen. Voeg eerst een oefening toe.")
+        return None
+    for oefening in oefeningen:
+        print(" ", oefening)
+    oefening_id = vraag_getal("Id van de oefening: ")
+    if not repository.oefening_bestaat(verbinding, oefening_id):
+        print("Die oefening bestaat niet.")
+        return None
+    return oefening_id
