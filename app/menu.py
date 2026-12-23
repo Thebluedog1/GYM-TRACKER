@@ -63,3 +63,18 @@ def zoek_oefening(verbinding):
         print("Geen oefeningen gevonden.")
     for oefening in resultaten:
         print(" ", oefening)
+
+
+
+def toon_voortgang(verbinding):
+    oefening_id = kies_oefening(verbinding)
+    if oefening_id is None:
+        return
+    trainingen = repository.trainingen_van_oefening(verbinding, oefening_id)
+    if not trainingen:
+        print("Nog geen trainingen voor deze oefening.")
+        return
+    for training in trainingen:
+        print(" ", training)
+    record = repository.persoonlijk_record(verbinding, oefening_id)
+    print(f"Persoonlijk record: {record:g} kg")
