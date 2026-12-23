@@ -125,3 +125,8 @@ def verwijder_training(verbinding):
         print("Training verwijderd.")
     else:
         print("Geen training met dat id.")
+
+
+def exporteer_rapport(verbinding, output_map):
+    bestand = rapport.exporteer_trainingen_csv(verbinding, output_map)
+    print(f"Rapport opgeslagen in {bestand}")
