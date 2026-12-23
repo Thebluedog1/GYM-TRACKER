@@ -104,3 +104,24 @@ def voeg_training_toe(verbinding):
     gewicht = vraag_getal("Gewicht (kg): ", type_=float, minimum=0)
     repository.voeg_training_toe(verbinding, oefening_id, datum, sets, herhalingen, gewicht)
     print("Training opgeslagen.")
+
+
+def wijzig_training(verbinding):
+    toon_trainingen(verbinding)
+    training_id = vraag_getal("Id van de training om te wijzigen: ")
+    sets = vraag_getal("Nieuw aantal sets: ")
+    herhalingen = vraag_getal("Nieuwe herhalingen per set: ")
+    gewicht = vraag_getal("Nieuw gewicht (kg): ", type_=float, minimum=0)
+    if repository.wijzig_training(verbinding, training_id, sets, herhalingen, gewicht):
+        print("Training gewijzigd.")
+    else:
+        print("Geen training met dat id.")
+
+
+def verwijder_training(verbinding):
+    toon_trainingen(verbinding)
+    training_id = vraag_getal("Id van de training om te verwijderen: ")
+    if repository.verwijder_training(verbinding, training_id):
+        print("Training verwijderd.")
+    else:
+        print("Geen training met dat id.")
