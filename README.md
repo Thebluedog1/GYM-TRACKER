@@ -50,7 +50,7 @@ Een voorbeelddatabase met voorbeeldgegevens wordt apart ingeleverd via Toledo.
 
 1. Kloon de repository en ga naar de map:
    ```
-   git clone <url-van-de-repo>
+   git clone https://github.com/Thebluedog1/GYM-TRACKER
    cd gym-tracker
    ```
 2. Maak een virtuele omgeving en activeer ze:
