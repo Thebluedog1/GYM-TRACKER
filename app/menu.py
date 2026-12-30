@@ -135,7 +135,7 @@ def exporteer_rapport(verbinding, output_map):
 # Hoofdmenu
 
 MENU = """
-=== Gym-tracker ===
+   --Gym-tracker-- 
 1. Alle trainingen tonen
 2. Oefening zoeken
 3. Voortgang per oefening
